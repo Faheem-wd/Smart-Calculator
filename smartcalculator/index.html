@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Calculator Suite | All-in-One Utility</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <!-- Floating Navigation -->
+    <nav class="floating-nav">
+        <button class="nav-item" data-target="simple-card" data-tooltip="Simple Calculator">
+            <i class="fas fa-calculator"></i>
+        </button>
+        <button class="nav-item" data-target="scientific-card" data-tooltip="Scientific Calculator">
+            <i class="fas fa-flask"></i>
+        </button>
+        <button class="nav-item" data-target="bmi-card" data-tooltip="BMI Calculator">
+            <i class="fas fa-weight"></i>
+        </button>
+        <button class="nav-item" data-target="loan-card" data-tooltip="Loan Calculator">
+            <i class="fas fa-hand-holding-dollar"></i>
+        </button>
+        <button class="nav-item" data-target="age-card" data-tooltip="Age Calculator">
+            <i class="fas fa-calendar-alt"></i>
+        </button>
+        <button class="nav-item" data-target="pct-card" data-tooltip="Percentage Calculator">
+            <i class="fas fa-percent"></i>
+        </button>
+        <button class="nav-item" data-target="curr-card" data-tooltip="Currency Converter">
+            <i class="fas fa-coins"></i>
+        </button>
+        <div class="nav-divider"></div>
+        <button class="nav-item" id="history-toggle" data-tooltip="History">
+            <i class="fas fa-history"></i>
+        </button>
+    </nav>
+
+    <!-- History Panel -->
+    <aside class="history-panel" id="history-panel">
+        <div class="history-header">
+            <h3><i class="fas fa-history"></i> Usage History</h3>
+            <button id="close-history" class="btn-icon"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="history-content" id="history-list">
+            <!-- History items will be injected here -->
+            <div class="empty-history">No calculations yet</div>
+        </div>
+        <div class="history-footer">
+            <button class="btn-secondary btn-sm" id="export-history">Export PDF</button>
+            <button class="btn-secondary btn-sm" id="clear-history">Clear All</button>
+        </div>
+    </aside>
+
+    <div class="app-wrapper">
+        <!-- Header Section -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="brand">
+                    <div class="logo-icon">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <div class="brand-text">
+                        <h1>Smart Calculator Suite</h1>
+                        <p>All your essential calculations in one place</p>
+                    </div>
+                </div>
+                <div class="header-controls">
+                    <div class="theme-switch-wrapper">
+                        <button id="theme-toggle" class="btn-theme" title="Toggle Light/Dark Mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container">
+            <div class="calculator-grid">
+                
+                <!-- Simple Calculator Card -->
+                <div class="calc-card" id="simple-card">
+                    <div class="card-header">
+                        <i class="fas fa-calculator"></i>
+                        <h3>Simple Calculator</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="calc-display-wrapper">
+                            <div class="calc-expression" id="simple-expression"></div>
+                            <div class="calc-main-display" id="simple-display">0</div>
+                        </div>
+                        <div class="calc-grid simple">
+                            <button class="calc-btn op" onclick="SimpleCalc.clear()">AC</button>
+                            <button class="calc-btn op" onclick="SimpleCalc.delete()">DEL</button>
+                            <button class="calc-btn op" onclick="SimpleCalc.appendOperator('/')">÷</button>
+                            <button class="calc-btn op" onclick="SimpleCalc.appendOperator('*')">×</button>
+                            
+                            <button class="calc-btn num" onclick="SimpleCalc.appendNumber('7')">7</button>
+                            <button class="calc-btn num" onclick="SimpleCalc.appendNumber('8')">8</button>
+                            <button class="calc-btn num" onclick="SimpleCalc.appendNumber('9')">9</button>
+                            <button class="calc-btn op" onclick="SimpleCalc.appendOperator('-')">-</button>
+                            
+                            <button class="calc-btn num" onclick="SimpleCalc.appendNumber('4')">4</button>
+                            <button class="calc-btn num" onclick="SimpleCalc.appendNumber('5')">5</button>
+                            <button class="calc-btn num" onclick="SimpleCalc.appendNumber('6')">6</button>
+                            <button class="calc-btn op" onclick="SimpleCalc.appendOperator('+')">+</button>
+                            
+                            <button class="calc-btn num" onclick="SimpleCalc.appendNumber('1')">1</button>
+                            <button class="calc-btn num" onclick="SimpleCalc.appendNumber('2')">2</button>
+                            <button class="calc-btn num" onclick="SimpleCalc.appendNumber('3')">3</button>
+                            <button class="calc-btn equal" onclick="SimpleCalc.calculate()">=</button>
+                            
+                            <button class="calc-btn num zero" onclick="SimpleCalc.appendNumber('0')">0</button>
+                            <button class="calc-btn num" onclick="SimpleCalc.appendNumber('.')">.</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scientific Calculator Card -->
+                <div class="calc-card" id="scientific-card">
+                    <div class="card-header">
+                        <i class="fas fa-flask"></i>
+                        <h3>Scientific Calculator</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="calc-display-wrapper">
+                            <div class="calc-expression" id="sci-expression"></div>
+                            <div class="calc-main-display" id="sci-display">0</div>
+                        </div>
+                        <div class="calc-grid scientific">
+                            <!-- Row 1 -->
+                            <button class="calc-btn func" onclick="SciCalc.appendFunc('sin(')">sin</button>
+                            <button class="calc-btn func" onclick="SciCalc.appendFunc('cos(')">cos</button>
+                            <button class="calc-btn func" onclick="SciCalc.appendFunc('tan(')">tan</button>
+                            <button class="calc-btn op" onclick="SciCalc.clear()">AC</button>
+                            <button class="calc-btn op" onclick="SciCalc.delete()">DEL</button>
+                            
+                            <!-- Row 2 -->
+                            <button class="calc-btn func" onclick="SciCalc.appendFunc('log(')">log</button>
+                            <button class="calc-btn func" onclick="SciCalc.appendFunc('ln(')">ln</button>
+                            <button class="calc-btn func" onclick="SciCalc.appendFunc('sqrt(')">√</button>
+                            <button class="calc-btn func" onclick="SciCalc.appendOperator('^')">xʸ</button>
+                            <button class="calc-btn op" onclick="SciCalc.appendOperator('/')">÷</button>
+                            
+                            <!-- Row 3 -->
+                            <button class="calc-btn func" onclick="SciCalc.appendConst('pi')">π</button>
+                            <button class="calc-btn num" onclick="SciCalc.appendNumber('7')">7</button>
+                            <button class="calc-btn num" onclick="SciCalc.appendNumber('8')">8</button>
+                            <button class="calc-btn num" onclick="SciCalc.appendNumber('9')">9</button>
+                            <button class="calc-btn op" onclick="SciCalc.appendOperator('*')">×</button>
+                            
+                            <!-- Row 4 -->
+                            <button class="calc-btn func" onclick="SciCalc.appendConst('e')">e</button>
+                            <button class="calc-btn num" onclick="SciCalc.appendNumber('4')">4</button>
+                            <button class="calc-btn num" onclick="SciCalc.appendNumber('5')">5</button>
+                            <button class="calc-btn num" onclick="SciCalc.appendNumber('6')">6</button>
+                            <button class="calc-btn op" onclick="SciCalc.appendOperator('-')">-</button>
+                            
+                            <!-- Row 5 -->
+                            <button class="calc-btn func" onclick="SciCalc.appendNumber('(')">(</button>
+                            <button class="calc-btn num" onclick="SciCalc.appendNumber('1')">1</button>
+                            <button class="calc-btn num" onclick="SciCalc.appendNumber('2')">2</button>
+                            <button class="calc-btn num" onclick="SciCalc.appendNumber('3')">3</button>
+                            <button class="calc-btn op" onclick="SciCalc.appendOperator('+')">+</button>
+                            
+                            <!-- Row 6 -->
+                            <button class="calc-btn func" onclick="SciCalc.appendNumber(')')">)</button>
+                            <button class="calc-btn num zero" onclick="SciCalc.appendNumber('0')">0</button>
+                            <button class="calc-btn num" onclick="SciCalc.appendNumber('.')">.</button>
+                            <button class="calc-btn equal" onclick="SciCalc.calculate()">=</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BMI Calculator Card -->
+                <div class="calc-card" id="bmi-card">
+                    <div class="card-header">
+                        <i class="fas fa-weight"></i>
+                        <h3>BMI Calculator</h3>
+                    </div>
+                    <div class="card-body">
+                        <!-- Unit Toggles -->
+                        <div class="toggle-container">
+                            <div class="unit-toggle" id="height-unit-toggle">
+                                <button class="active" data-unit="cm">cm</button>
+                                <button data-unit="ft">ft/in</button>
+                            </div>
+                            <div class="unit-toggle" id="weight-unit-toggle">
+                                <button class="active" data-unit="kg">kg</button>
+                                <button data-unit="lbs">lbs</button>
+                            </div>
+                        </div>
+
+                        <!-- Height Inputs -->
+                        <div class="input-group" id="height-cm-group">
+                            <label>Height (cm)</label>
+                            <input type="number" id="bmi-height-cm" placeholder="175" min="50" max="300">
+                        </div>
+                        <div class="input-row hidden" id="height-ft-group">
+                            <div class="input-group">
+                                <label>ft</label>
+                                <input type="number" id="bmi-height-ft" placeholder="5" min="2" max="9">
+                            </div>
+                            <div class="input-group">
+                                <label>in</label>
+                                <input type="number" id="bmi-height-in" placeholder="9" min="0" max="11">
+                            </div>
+                        </div>
+
+                        <!-- Weight Inputs -->
+                        <div class="input-group" id="weight-kg-group">
+                            <label>Weight (kg)</label>
+                            <input type="number" id="bmi-weight-kg" placeholder="70" min="20" max="500">
+                        </div>
+                        <div class="input-group hidden" id="weight-lbs-group">
+                            <label>Weight (lbs)</label>
+                            <input type="number" id="bmi-weight-lbs" placeholder="154" min="40" max="1000">
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn-primary" onclick="BMICalc.calculate()">Calculate BMI</button>
+                            <button class="btn-secondary" onclick="BMICalc.clear()">Clear</button>
+                        </div>
+
+                        <!-- Results -->
+                        <div class="result-box hidden" id="bmi-result-box">
+                            <div class="bmi-score">
+                                <span class="label">Your BMI</span>
+                                <strong class="value" id="bmi-value">0.0</strong>
+                            </div>
+                            <div class="bmi-category" id="bmi-category">--</div>
+                            
+                            <!-- Progress Visual Bar -->
+                            <div class="bmi-progress-container">
+                                <div class="bmi-progress-bar">
+                                    <div class="bmi-pointer" id="bmi-pointer"></div>
+                                    <div class="range range-underweight"></div>
+                                    <div class="range range-normal"></div>
+                                    <div class="range range-overweight"></div>
+                                    <div class="range range-obese"></div>
+                                </div>
+                                <div class="bmi-labels">
+                                    <span>18.5</span>
+                                    <span>25</span>
+                                    <span>30</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loan EMI Calculator Card -->
+                <div class="calc-card" id="loan-card">
+                    <div class="card-header">
+                        <i class="fas fa-hand-holding-dollar"></i>
+                        <h3>Loan EMI Calculator</h3>
+                    </div>
+                    <div class="card-body">
+                        <!-- Loan Amount -->
+                        <div class="input-group">
+                            <label>Loan Amount ($)</label>
+                            <input type="number" id="loan-amount" placeholder="100,000" min="1000">
+                        </div>
+
+                        <!-- Interest Rate -->
+                        <div class="input-group">
+                            <label>Interest Rate (% p.a.)</label>
+                            <input type="number" id="loan-rate" placeholder="7.5" step="0.1" min="0.1" max="100">
+                        </div>
+
+                        <!-- Tenure Toggle & Input -->
+                        <div class="input-group">
+                            <div class="label-row">
+                                <label id="tenure-label">Loan Tenure (Years)</label>
+                                <div class="unit-toggle small" id="tenure-unit-toggle">
+                                    <button class="active" data-unit="years">Years</button>
+                                    <button data-unit="months">Months</button>
+                                </div>
+                            </div>
+                            <input type="number" id="loan-tenure" placeholder="20" min="1">
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn-primary" onclick="LoanCalc.calculate()">Calculate EMI</button>
+                            <button class="btn-secondary" onclick="LoanCalc.clear()">Clear</button>
+                        </div>
+
+                        <!-- Results -->
+                        <div class="result-box hidden" id="loan-result-box">
+                            <div class="emi-summary">
+                                <div class="emi-main">
+                                    <span class="label">Monthly EMI</span>
+                                    <strong class="value" id="loan-emi-value">$0.00</strong>
+                                </div>
+                                
+                                <div class="emi-details">
+                                    <div class="detail-item">
+                                        <span class="label">Total Interest</span>
+                                        <span class="val" id="loan-total-interest">$0.00</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="label">Total Payment</span>
+                                        <span class="val" id="loan-total-payment">$0.00</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Simple EMI Chart (Bar Graph) -->
+                            <div class="emi-chart-container">
+                                <div class="chart-labels">
+                                    <span>Principal vs Interest</span>
+                                </div>
+                                <div class="emi-bar-graph">
+                                    <div class="bar-segment principal" id="bar-principal" style="width: 70%">
+                                        <span class="bar-label">Principal</span>
+                                    </div>
+                                    <div class="bar-segment interest" id="bar-interest" style="width: 30%">
+                                        <span class="bar-label">Interest</span>
+                                    </div>
+                                </div>
+                                <div class="chart-legend">
+                                    <div class="legend-item">
+                                        <span class="dot principal"></span> Principal
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="dot interest"></span> Interest
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Age Calculator Card -->
+                <div class="calc-card" id="age-card">
+                    <div class="card-header">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h3>Age Calculator</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <label>Date of Birth</label>
+                            <input type="date" id="age-dob">
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn-primary" onclick="AgeCalc.calculate()">Calculate Age</button>
+                            <button class="btn-secondary" onclick="AgeCalc.clear()">Clear</button>
+                        </div>
+
+                        <!-- Results -->
+                        <div class="result-box hidden" id="age-result-box">
+                            <div class="age-main-result">
+                                <div class="age-unit">
+                                    <strong class="value" id="age-years">0</strong>
+                                    <span class="label">Years</span>
+                                </div>
+                                <div class="age-unit">
+                                    <strong class="value" id="age-months">0</strong>
+                                    <span class="label">Months</span>
+                                </div>
+                                <div class="age-unit">
+                                    <strong class="value" id="age-days">0</strong>
+                                    <span class="label">Days</span>
+                                </div>
+                            </div>
+
+                            <div class="age-extra-info">
+                                <div class="info-item">
+                                    <i class="fas fa-hourglass-half"></i>
+                                    <span>Total Days Lived: <strong id="age-total-days">0</strong></span>
+                                </div>
+                                <div class="info-item next-birthday">
+                                    <i class="fas fa-birthday-cake"></i>
+                                    <span>Next Birthday in: <strong id="age-next-birthday">--</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Percentage Calculator Card -->
+                <div class="calc-card" id="pct-card">
+                    <div class="card-header">
+                        <i class="fas fa-percent"></i>
+                        <h3>Percentage Calculator</h3>
+                    </div>
+                    <div class="card-body">
+                        <!-- Mode Selector -->
+                        <div class="unit-toggle" id="pct-mode-toggle">
+                            <button class="active" data-mode="basic">Basic</button>
+                            <button data-mode="fraction">Fraction</button>
+                            <button data-mode="change">Inc/Dec</button>
+                        </div>
+
+                        <!-- Basic Mode: What is X% of Y? -->
+                        <div class="pct-mode-group" id="pct-mode-basic">
+                            <div class="input-row">
+                                <span>What is</span>
+                                <input type="number" id="pct-basic-x" placeholder="10">
+                                <span>% of</span>
+                                <input type="number" id="pct-basic-y" placeholder="200">
+                            </div>
+                        </div>
+
+                        <!-- Fraction Mode: X is what percent of Y? -->
+                        <div class="pct-mode-group hidden" id="pct-mode-fraction">
+                            <div class="input-row">
+                                <input type="number" id="pct-frac-x" placeholder="50">
+                                <span>is what % of</span>
+                                <input type="number" id="pct-frac-y" placeholder="200">
+                            </div>
+                        </div>
+
+                        <!-- Change Mode: % Increase/Decrease -->
+                        <div class="pct-mode-group hidden" id="pct-mode-change">
+                            <div class="input-row">
+                                <span>From</span>
+                                <input type="number" id="pct-change-x" placeholder="100">
+                                <span>to</span>
+                                <input type="number" id="pct-change-y" placeholder="150">
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn-primary" onclick="PctCalc.calculate()">Calculate</button>
+                            <button class="btn-secondary" onclick="PctCalc.clear()">Clear</button>
+                        </div>
+
+                        <div class="result-box hidden" id="pct-result-box">
+                            <span class="label">Result</span>
+                            <strong class="value" id="pct-value">0</strong>
+                            <div class="pct-status" id="pct-status"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Currency Converter Card -->
+                <div class="calc-card" id="curr-card">
+                    <div class="card-header">
+                        <i class="fas fa-coins"></i>
+                        <h3>Currency Converter</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <label>Amount</label>
+                            <input type="number" id="curr-amount" value="1" min="0">
+                        </div>
+                        <div class="curr-row">
+                            <div class="input-group flex-1">
+                                <label>From</label>
+                                <select id="curr-from">
+                                    <option value="USD">USD - US Dollar</option>
+                                    <!-- Populated by JS -->
+                                </select>
+                            </div>
+                            <div class="swap-icon" onclick="CurrencyCalc.swap()">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <div class="input-group flex-1">
+                                <label>To</label>
+                                <select id="curr-to">
+                                    <option value="EUR">EUR - Euro</option>
+                                    <!-- Populated by JS -->
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn-primary" id="convert-btn" onclick="CurrencyCalc.convert()">Convert Now</button>
+                        
+                        <div class="result-box hidden" id="curr-result-box">
+                            <div class="curr-main-result">
+                                <span class="label">Converted Amount</span>
+                                <strong class="value" id="curr-value">0.00</strong>
+                            </div>
+                            <div class="curr-rate-info" id="curr-rate-info">--</div>
+                            <div class="last-updated" id="curr-update-time">Rates update automatically</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <p>&copy; 2026 Smart Calculator Suite. Designed for productivity.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
